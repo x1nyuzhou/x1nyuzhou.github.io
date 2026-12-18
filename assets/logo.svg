@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-labelledby="title">
+  <title id="title">ZXY</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { fill: white; }
+    }
+    @media (max-width: 32px) {
+      #full { display: none; }
+      #small { display: inline; }
+    }
+  </style>
+  <g id="full">
+    <path d="M230 68H710L288 387H499Q471 415 445 444H204L423 663L389 827L266 920L313 697L60 444L477 129H149Z"/>
+    <path d="M438 297H547L573 319Q545 341 520 366Z M608 440Q630 413 655 386L828 531H718Z"/>
+    <path d="M380 571C531 347 678 231 926 170C706 259 571 433 449 640Z"/>
+  </g>
+  <!-- Align the Z bars to whole pixels and open up the gap inside the fold. -->
+  <g id="small" display="none">
+    <path d="M240 60H732L300 360H474Q444 390 420 420H195L429 660L393 828L255 930L307 703L42 420L464 120H156Z"/>
+    <path d="M440 293H552L574 312Q545 335 520 361Z M623 442Q648 410 676 382L862 540H738Z"/>
+    <path d="M381 553C541 338 686 220 944 158C715 261 584 424 458 630Z"/>
+  </g>
+</svg>
