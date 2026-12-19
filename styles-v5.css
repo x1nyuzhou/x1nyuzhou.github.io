@@ -128,7 +128,22 @@ address {
 #bio, .media-summary, figcaption { font: 400 var(--prose)/1.5 var(--serif); }
 #bio { margin-top: .75rem; }
 #bio p + p { margin-top: .875rem; }
-#bio [lang], #bio .professor { white-space: nowrap; }
+#bio p:first-child::first-letter {
+  -webkit-initial-letter: 2;
+  initial-letter: 2;
+  margin-right: .16em;
+  color: var(--accent);
+  font-weight: 535;
+}
+@supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+  #bio p:first-child::first-letter {
+    float: left;
+    font-size: 3.05em;
+    line-height: .8;
+    margin: .165em .04em 0 -.035em;
+  }
+}
+#bio [lang] { white-space: nowrap; }
 #bio :lang(zh-Hans) {
   font-family: 'Songti SC', 'Noto Serif CJK SC', 'PingFang SC', 'Microsoft YaHei', serif;
   font-size: .94em;
