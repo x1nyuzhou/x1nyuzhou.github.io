@@ -119,18 +119,18 @@ address {
 [data-email-status] { position: absolute; top: 100%; left: 0; width: 100%; font-size: var(--small); }
 #bio { margin-top: 1.125rem; font: 400 var(--prose)/1.56 var(--serif); }
 #bio p + p { margin-top: .875rem; }
-#bio [lang], #bio .advisor { white-space: nowrap; }
+#bio [lang], #bio .professor { white-space: nowrap; }
 #bio :lang(zh-Hans) {
   font-family: 'Songti SC', 'Noto Serif CJK SC', 'PingFang SC', 'Microsoft YaHei', serif;
   font-size: .94em;
 }
-#bio .advisor {
+#bio .professor {
   font-weight: 500;
   text-decoration-line: underline;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: .15em;
 }
-#bio .advisor:hover { text-decoration-color: currentColor; }
+#bio .professor:hover { text-decoration-color: currentColor; }
 
 /* Education and experience */
 section { margin-top: 2.75rem; }
