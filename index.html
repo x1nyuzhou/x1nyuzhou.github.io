@@ -14,19 +14,26 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="styles-v5.css?v=c5ec4576">
+  <link rel="stylesheet" href="styles-v5.css?v=116bf99e">
   <script>
     try {
       const theme = localStorage.getItem("theme");
       if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script src="script-v5.js" defer></script>
+  <script src="script-v5.js?v=7064c2f2" defer></script>
   <script src="hf-downloads.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="profile" aria-labelledby="name">
+  <nav class="site-nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications"><span class="full-label">Publications</span><span class="short-label">Papers</span></a>
+    <a href="#media">Media<span class="coverage-label"> Coverage</span></a>
+  </nav>
+  <header class="profile" id="about" aria-labelledby="name">
     <div class="profile-left">
       <div class="portrait">
         <img src="assets/xinyu-zhou.jpg" width="4160" height="6240" alt="Xinyu Zhou seated by a window" fetchpriority="high">
@@ -306,16 +313,27 @@
     <section id="media" aria-labelledby="media-title">
       <h2 id="media-title">Media Coverage</h2>
       <article class="media-item" aria-labelledby="cctv-title">
-        <a data-enlarge href="assets/media/cctv-2025-09-19.jpg" aria-label="Enlarge the CCTV-13 interview image">
+        <a data-enlarge href="assets/media/cctv-2025-09-19.jpg" aria-label="Enlarge the CCTV interview image">
           <img src="assets/media/cctv-2025-09-19.jpg" width="2096" height="1179" loading="lazy" decoding="async" alt="Xinyu Zhou speaking with a CCTV reporter beside a dual-arm robot and a bin of toys.">
         </a>
         <div>
-          <div class="broadcast">
-            <h3 id="cctv-title">CCTV-13</h3>
-            <time class="dates" datetime="2025-09-19">Sep 19, 2025</time>
-          </div>
+          <h3 id="cctv-title">CCTV (China Central Television)</h3>
           <p class="media-summary">In a live interview, I explained how our <span class="compound">dual-arm</span> robot uses causal reasoning to retrieve a toy from a cluttered bin, even if the bin is moved <span class="compound">mid-task</span>.</p>
           <a href="https://tv.cctv.com/2025/09/19/VIDEuDkCxdaRKlo6znod6v9a250919.shtml" hreflang="zh-CN">Watch the interview</a>
+        </div>
+      </article>
+
+      <article class="media-item" aria-labelledby="xinhua-title">
+        <a data-enlarge href="assets/media/xinhua-2025-09-15.png" aria-label="Enlarge the Xinhua News Agency photo">
+          <img src="assets/media/xinhua-2025-09-15.png" width="1000" height="667" loading="lazy" decoding="async" alt="Researchers gathered around robotic arms and plush toys at Shanghai Innovation Institute.">
+        </a>
+        <div>
+          <h3 id="xinhua-title">Xinhua News Agency</h3>
+          <p class="media-summary">Xinhua’s feature on Shanghai Innovation Institute’s first anniversary included this photo of our team demonstrating a <span class="compound">dual-arm</span> robot.</p>
+          <div class="media-links">
+            <a href="https://h.xinhuaxmt.com/vh512/share/12733471" hreflang="zh-CN">Read on Xinhua</a>
+            <a href="https://www.sii.edu.cn/2025/0924/c78a483/page.htm" hreflang="zh-CN">Desktop version (SII)</a>
+          </div>
         </div>
       </article>
     </section>

@@ -2,6 +2,38 @@
   "use strict";
 
   const root = document.documentElement;
+  const navLinks = [...document.querySelectorAll(".site-nav a")];
+  const sections = navLinks.map(link => document.querySelector(link.hash));
+  let currentLink;
+
+  function updateNavigation() {
+    // Web fonts can move a heading slightly after a direct fragment jump.
+    const edge = parseFloat(getComputedStyle(root).scrollPaddingTop);
+    let next = navLinks[0];
+    for (const [i, section] of sections.entries()) {
+      if (section.getBoundingClientRect().top <= edge + 8) next = navLinks[i];
+    }
+    // On tall screens, several destinations may share the last scroll position.
+    if (scrollY + innerHeight >= root.scrollHeight - 1) {
+      const target = navLinks.findIndex(link => link.hash === location.hash);
+      if (target !== -1 && sections[target].getBoundingClientRect().top >= edge - 8) {
+        next = navLinks[target];
+      } else if (scrollY > 0) {
+        next = navLinks[navLinks.length - 1];
+      }
+    }
+    if (next === currentLink) return;
+    currentLink?.removeAttribute("aria-current");
+    next.setAttribute("aria-current", "location");
+    currentLink = next;
+  }
+
+  updateNavigation();
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  window.addEventListener("hashchange", updateNavigation);
+  if ("ResizeObserver" in window) new ResizeObserver(updateNavigation).observe(document.body);
+
   const themeButton = document.querySelector("[data-theme-toggle]");
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
