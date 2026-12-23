@@ -1,20 +1,41 @@
 @font-face {
-  font-family: 'Source Serif 4';
-  src: url('assets/fonts/source-serif-4-latin-standard-normal.woff2') format('woff2');
-  font-weight: 200 900;
+  font-family: 'Alderwick Text';
+  src: url('assets/fonts/AlderwickText-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Source Sans 3';
-  src: url('assets/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 900;
+  font-family: 'Alderwick Text';
+  src: url('assets/fonts/AlderwickText-Semibold.woff2') format('woff2');
+  font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Source Sans 3';
-  src: url('assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');
+  font-family: 'Alderwick Sans';
+  src: url('assets/fonts/AlderwickSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alderwick Sans';
+  src: url('assets/fonts/AlderwickSans-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alderwick Sans';
+  src: url('assets/fonts/AlderwickSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Alderwick Sans';
+  src: url('assets/fonts/AlderwickSans-Italic.woff2') format('woff2');
   font-style: italic;
   font-weight: 400;
   font-display: swap;
@@ -28,8 +49,8 @@
   --muted: light-dark(#585954, #bcbcb9);
   --accent: light-dark(#b52519, #ff8f7b);
   --rule: light-dark(#d4d4d1, #484846);
-  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Alderwick Text', Georgia, 'Times New Roman', serif;
+  --sans: 'Alderwick Sans', 'Helvetica Neue', Arial, sans-serif;
   --small: .9375rem;
   --secondary: 1rem;
   --prose: clamp(1.125rem, .98rem + .4vw, 1.25rem);
@@ -49,7 +70,6 @@ body {
   width: calc(100% - 2 * var(--gutter));
   color: var(--body);
   font: 400 1rem/1.55 var(--sans);
-  font-optical-sizing: auto;
   font-synthesis: none;
   overflow-wrap: anywhere;
 }
@@ -57,7 +77,7 @@ h1, h2, h3, p, ol { margin: 0; padding: 0; }
 h1, h2, h3, strong { color: var(--ink); }
 h1, h2, h3 { text-wrap: balance; }
 h1 {
-  font: 535 clamp(2.875rem, 2.1rem + 2.2vw, 3.875rem)/1.05 var(--serif);
+  font: 600 clamp(2.875rem, 2.1rem + 2.2vw, 3.875rem)/1.05 var(--serif);
   letter-spacing: .012em;
 }
 h1::before {
@@ -69,10 +89,9 @@ h1::before {
   background: light-dark(#d92716, #fa7261);
 }
 h2 {
-  font: 570 clamp(1.6875rem, 1.5rem + .53vw, 1.9375rem)/1.12 var(--serif);
+  font: 600 clamp(1.6875rem, 1.5rem + .53vw, 1.9375rem)/1.12 var(--serif);
   letter-spacing: -.01em;
 }
-strong { font-weight: 650; }
 p { text-wrap: pretty; }
 .compound { white-space: nowrap; }
 a, button {
@@ -113,7 +132,7 @@ img { display: block; width: 100%; height: auto; }
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
   font-size: 1.0625rem;
-  font-weight: 570;
+  font-weight: 600;
 }
 .site-nav a {
   color: var(--ink);
@@ -158,7 +177,7 @@ address {
   text-align: center;
 }
 .profiles, .email { display: flex; align-items: center; justify-content: center; }
-.profiles { gap: .625rem; font-weight: 540; }
+.profiles { gap: .625rem; font-weight: 600; }
 .profiles span { color: var(--muted); }
 .email { font-size: var(--small); }
 .email a:not(:hover) { color: var(--body); }
@@ -173,7 +192,7 @@ address {
   initial-letter: 2;
   margin-right: .16em;
   color: var(--accent);
-  font-weight: 535;
+  font-weight: 600;
 }
 @supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
   #bio p:first-child::first-letter {
@@ -190,7 +209,6 @@ address {
 }
 #bio .professor {
   color: var(--ink);
-  font-weight: 450;
   text-decoration-line: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 75%, transparent);
   text-underline-offset: .17em;
@@ -244,7 +262,7 @@ section > h2 {
   background: light-dark(#142032, #0a1018);
 }
 .records h3 {
-  font: 555 clamp(1.125rem, 1rem + .3vw, 1.1875rem)/1.3 var(--serif);
+  font: 600 clamp(1.125rem, 1rem + .3vw, 1.1875rem)/1.3 var(--serif);
   letter-spacing: -.005em;
 }
 .records h3 span { display: inline-block; }
@@ -252,7 +270,6 @@ section > h2 {
 .dates {
   color: var(--muted);
   font-size: .96875rem;
-  font-weight: 430;
   letter-spacing: .005em;
   white-space: nowrap;
 }
@@ -279,27 +296,27 @@ section > h2 {
 .paper-figure { display: block; background: #fff; cursor: zoom-in; }
 .paper-figure img { height: 8rem; object-fit: contain; }
 .paper-title, .reader-head h2, .media-item h3 {
-  font: 555 var(--title)/1.19 var(--serif);
+  font: 600 var(--title)/1.19 var(--serif);
   letter-spacing: -.005em;
 }
 .paper-title a { color: inherit; }
 .paper-title a:hover { color: var(--accent); }
 .paper-authors {
   color: var(--muted);
-  font: 420 var(--secondary)/1.45 var(--serif);
+  font: 400 var(--secondary)/1.45 var(--serif);
   margin: .375rem 0 .4375rem;
   text-wrap: balance;
 }
-.paper-authors strong { font-weight: 620; }
+.paper-authors strong { font-weight: 600; }
 .paper-authors > * { white-space: nowrap; }
 .paper-meta, .paper-links, .media-links { display: flex; align-items: baseline; flex-wrap: wrap; }
 .paper-meta { gap: .375rem 1.25rem; font-size: var(--secondary); }
-.venue { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.venue { color: var(--muted); white-space: nowrap; }
 .venue.conference { color: var(--accent); font-weight: 700; letter-spacing: .012em; }
 .paper-links, .media-links { gap: .25rem 1rem; }
 .paper-links a, .media-item a[hreflang] {
   color: var(--body);
-  font-weight: 530;
+  font-weight: 600;
   text-decoration-line: underline;
   text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
   text-underline-offset: .16em;
@@ -316,7 +333,7 @@ section > h2 {
   margin-right: .125rem;
   vertical-align: -.35rem;
 }
-[data-hf-downloads] strong { font-size: var(--secondary); }
+[data-hf-downloads] strong { font-size: var(--secondary); font-weight: 700; }
 
 /* Media coverage */
 .media-item {
@@ -417,7 +434,7 @@ dialog::backdrop { background: rgb(18 18 16 / .5); }
 .reader-head, .reader-actions { display: flex; gap: .75rem 1.5rem; align-items: baseline; }
 .reader-head { margin-bottom: 1rem; }
 .reader-head button { flex: none; margin-inline-start: auto; }
-.reader-actions { flex-wrap: wrap; margin-top: 1rem; font-size: var(--secondary); font-weight: 530; }
+.reader-actions { flex-wrap: wrap; margin-top: 1rem; font-size: var(--secondary); font-weight: 600; }
 dialog figure, dialog pre { margin: 0; }
 dialog figure img { max-height: 60vh; object-fit: contain; background: #fff; }
 figcaption { max-width: 72ch; margin: 1rem auto 0; text-wrap: pretty; }
